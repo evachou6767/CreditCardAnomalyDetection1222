@@ -1,6 +1,6 @@
 # CreditCardAnomalyDetection1222
 
-信用卡盜刷異常偵測（Credit Card Fraud Anomaly Detection）專案：彙整 `creditcard.csv` 探索性資料分析（EDA）報告與 **6 種互補異常偵測／分類演算法**的精簡說明及實作程式碼。
+信用卡盜刷異常偵測（Credit Card Fraud Anomaly Detection）專案：彙整 `creditcard.csv` 探索性資料分析（EDA）報告與 **9 種互補異常偵測／分類演算法**的精簡說明及實作程式碼。
 
 > **資料集提醒**：`creditcard.csv`（143.84 MB）因檔案較大未上傳至本 Repository，請自行放置於工作目錄後執行各模型程式。
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 二、六種異常偵測演算法總覽
+## 二、九種異常偵測演算法總覽
 
 | # | 演算法 | 類型 / 機制 | 適合情境與特色 | 說明與程式碼 | 額外套件 |
 | :-: | --- | --- | --- | --- | --- |
@@ -31,12 +31,15 @@
 | 4 | **Local Outlier Factor**（LOF） | 半監督／密度型 | 擅長偵測「局部區域密度偏低」的異常（抽樣正常樣本加速） | [model_lof.md](./model_lof.md) | `scikit-learn` |
 | 5 | **One-Class SVM** | 半監督／核方法邊界型 | 學習正常交易非線性緊緻邊界（`Nystroem + SGDOneClassSVM` 加速） | [model_one_class_svm.md](./model_one_class_svm.md) | `scikit-learn` |
 | 6 | **Logistic Regression** | 監督式／成本敏感線性基準 | `V1`–`V28` 無共線性下訓練極快、係數清晰可解釋，最適合當基準線 | [model_logistic_regression.md](./model_logistic_regression.md) | `scikit-learn` |
+| 7 | **Gaussian Mixture Model**（GMM） | 半監督／機率密度估計 | 僅用正常交易擬合多群集高斯分佈，輸出對數機率密度分數 | [model_gmm.md](./model_gmm.md) | `scikit-learn` |
+| 8 | **LightGBM**（輕量梯度提升樹） | 監督式／Leaf-wise Boosting | 訓練極快、記憶體低，可與 XGBoost 並列為主力模型或做 Blending | [model_lightgbm.md](./model_lightgbm.md) | `scikit-learn`, `lightgbm` |
+| 9 | **Random Forest**（隨機森林） | 監督式／Bagging 集成樹 | 抗雜訊與穩定度高，提供 Boosting 之外的穩健對照模型 | [model_random_forest.md](./model_random_forest.md) | `scikit-learn` |
 
 ---
 
 ## 三、共同前處理與評估準則
 
-六份程式碼均採用一致且無資料洩漏（No Data Leakage）的流程：
+九份程式碼均採用一致且無資料洩漏（No Data Leakage）的流程：
 
 1. **去重防洩漏**：先執行 `drop_duplicates()` 移除 1,081 筆完全重複列，再切分訓練／驗證／測試集。
 2. **保留離群值**：不剔除 IQR 離群值，避免丟失關鍵盜刷訊號。
@@ -52,11 +55,11 @@
 ## 四、環境安裝
 
 ```bash
-# 基礎套件與 scikit-learn（涵蓋 IF、LOF、One-Class SVM、Logistic Regression）
+# 基礎套件與 scikit-learn（涵蓋 IF、LOF、One-Class SVM、Logistic Regression、GMM、Random Forest）
 pip install pandas numpy scikit-learn
 
-# XGBoost（演算法三）
-pip install xgboost
+# XGBoost / LightGBM（演算法三、八）
+pip install xgboost lightgbm
 
 # PyTorch（演算法二：Autoencoder）
 pip install torch
@@ -76,5 +79,8 @@ CreditCardAnomalyDetection1222/
 ├── model_lof.md                   # 演算法四：Local Outlier Factor
 ├── model_one_class_svm.md         # 演算法五：One-Class SVM
 ├── model_logistic_regression.md   # 演算法六：Logistic Regression
+├── model_gmm.md                   # 演算法七：Gaussian Mixture Model
+├── model_lightgbm.md              # 演算法八：LightGBM
+├── model_random_forest.md         # 演算法九：Random Forest
 └── 20261223/                      # 2026-12-23 執行紀錄與環境相關檔案
 ```
